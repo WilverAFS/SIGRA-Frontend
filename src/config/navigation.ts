@@ -57,7 +57,7 @@ export const adminNavigation: NavigationItem[] = [
   {
     label: 'Materias',
     route: '/materias',
-    enabled: false,
+    enabled: true,
   },
   {
     label: 'Materiales',
@@ -76,7 +76,7 @@ export const teacherNavigation: NavigationItem[] = [
   {
     label: 'Materias',
     route: '/materias',
-    enabled: false,
+    enabled: true,
   },
 
   {

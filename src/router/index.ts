@@ -32,7 +32,16 @@ const routes: RouteRecordRaw[] = [
     component: LoginView,
     meta: { requiresAuth: false, layout: AuthLayout },
   },
-  
+    {
+    path: '/materias',
+    name: 'Materias',
+    component: () => import('@/views/MateriasView.vue'),
+    meta: {
+      requiresAuth: true,
+      layout: AppLayout,
+      roles: allRoles,
+    },
+  },
     {
     path: '/admin/carreras',
     name: 'AdminCarreras',
