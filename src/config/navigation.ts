@@ -47,6 +47,11 @@ export const adminNavigation: NavigationItem[] = [
     route: '/admin/carreras',
     enabled: true,
   },
+    {
+    label: 'Periodos',
+    route: '/admin/periodos',
+    enabled: true,
+  },
 
   //Gestion academica
   {

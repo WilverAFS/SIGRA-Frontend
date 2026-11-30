@@ -144,6 +144,16 @@ const routes: RouteRecordRaw[] = [
       roles: [UserRole.ADMIN],
     },
   },
+    {
+    path: '/admin/periodos',
+    name: 'AdminPeriodos',
+    component: () => import('@/views/admin/PeriodosView.vue'),
+    meta: {
+      requiresAuth: true,
+      layout: AppLayout,
+      roles: [UserRole.ADMIN],
+    },
+  },
   {
     path: '/health',
     name: 'HealthCheck',
