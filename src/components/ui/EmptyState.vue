@@ -18,6 +18,6 @@ defineProps<{
 .empty-state {
   padding: 2rem 1rem;
   text-align: center;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
 }
 </style>

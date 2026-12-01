@@ -474,7 +474,7 @@ onMounted(loadLogs);
   padding: 2rem;
   box-sizing: border-box;
   text-align: left;
-  color: var(--color-text, #111827);
+  color: var(--color-text);
 }
 
 .audit-header {
@@ -487,7 +487,7 @@ onMounted(loadLogs);
 
 .eyebrow {
   margin-bottom: 0.4rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -501,7 +501,7 @@ onMounted(loadLogs);
 
 .description,
 .section-heading p {
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -521,25 +521,25 @@ onMounted(loadLogs);
 
 .refresh-button,
 .primary-button {
-  background: var(--color-primary, #31456e);
+  background: var(--color-primary);
   color: white;
 }
 
 .secondary-button {
-  border: 1px solid var(--color-border, #d1d5db);
-  background: white;
-  color: var(--color-text, #111827);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .retry-button {
-  background: #991b1b;
+  background: var(--color-danger);
   color: white;
 }
 
 .detail-button {
   padding: 0.45rem 0.65rem;
-  background: #e8edf5;
-  color: #31456e;
+  background: var(--color-surface-muted);
+  color: var(--color-primary-text);
 }
 
 button:disabled {
@@ -549,16 +549,16 @@ button:disabled {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--color-primary, #31456e);
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
 .filters-card,
 .feedback-card,
 .detail-dialog {
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg, 0.75rem);
-  background: var(--color-surface, #fff);
+  background: var(--color-surface);
   padding: 1.5rem;
 }
 
@@ -589,7 +589,7 @@ input:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  color: var(--color-text, #111827);
+  color: var(--color-text);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -598,11 +598,11 @@ input:focus-visible {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 0.5rem);
   padding: 0.7rem;
-  background: white;
-  color: #111827;
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
   font-size: 0.9rem;
 }
@@ -619,8 +619,8 @@ input:focus-visible {
   flex-shrink: 0;
   padding: 0.35rem 0.65rem;
   border-radius: 2rem;
-  background: #e8edf5;
-  color: #31456e;
+  background: var(--color-surface-muted);
+  color: var(--color-primary-text);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -631,9 +631,9 @@ input:focus-visible {
 
 .table-wrapper {
   overflow-x: auto;
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg, 0.75rem);
-  background: white;
+  background: var(--color-surface);
 }
 
 table {
@@ -646,13 +646,13 @@ table {
 th,
 td {
   padding: 0.9rem 0.75rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }
 
 th {
-  background: #f8fafc;
-  color: #374151;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
   font-weight: 700;
 }
 
@@ -661,14 +661,14 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-  background: #f8fafc;
+  background: var(--color-surface-muted);
 }
 
 .empty-state {
   padding: 2rem 1rem;
-  border: 1px dashed var(--color-border, #d1d5db);
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-lg, 0.75rem);
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
@@ -684,20 +684,20 @@ tbody tr:hover {
 
 .feedback-card p {
   margin-bottom: 1rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
 }
 
 .error-card {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: var(--color-danger-background);
+  background: var(--color-danger-background);
 }
 
 .loading-indicator {
   width: 1.5rem;
   height: 1.5rem;
   flex: 0 0 1.5rem;
-  border: 3px solid #dbeafe;
-  border-top-color: var(--color-primary, #31456e);
+  border: 3px solid var(--color-info-background);
+  border-top-color: var(--color-primary-text);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -745,10 +745,10 @@ tbody tr:hover {
 .close-button {
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: white;
-  color: #111827;
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -764,12 +764,12 @@ tbody tr:hover {
   min-width: 0;
   padding: 0.75rem;
   border-radius: var(--radius-md, 0.5rem);
-  background: #f8fafc;
+  background: var(--color-surface-muted);
 }
 
 .detail-list dt {
   margin-bottom: 0.3rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -793,8 +793,8 @@ tbody tr:hover {
   overflow: auto;
   padding: 1rem;
   border-radius: var(--radius-md, 0.5rem);
-  background: #111827;
-  color: #e5e7eb;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
   font-size: 0.8rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -855,9 +855,9 @@ tbody tr:hover {
 
   tbody tr {
     padding: 0.5rem 1rem;
-    border: 1px solid var(--color-border, #d1d5db);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg, 0.75rem);
-    background: white;
+    background: var(--color-surface);
   }
 
   td {
@@ -866,14 +866,14 @@ tbody tr:hover {
     justify-content: space-between;
     gap: 1rem;
     padding: 0.65rem 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-border);
     white-space: normal;
     text-align: right;
   }
 
   td::before {
     content: attr(data-label);
-    color: #6b7280;
+    color: var(--color-text-secondary);
     font-weight: 700;
     text-align: left;
   }

@@ -87,13 +87,13 @@ withDefaults(
   padding: .75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: var(--color-background);
+  background: var(--color-surface);
   color: var(--color-text);
 }
 
 .form-select:focus {
   outline: none;
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-text);
 }
 
 .form-select-error {

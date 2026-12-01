@@ -105,7 +105,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
   max-width: 28rem;
   padding: 1.5rem;
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: var(--shadow-md);
 }
 
@@ -139,7 +139,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 
 .btn-secondary {
   border-color: var(--color-border);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .btn-danger {

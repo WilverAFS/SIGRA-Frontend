@@ -319,12 +319,12 @@ onMounted(cargar);
 }
 
 .aviso-exito {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--color-success-background);
+  color: var(--color-success-text);
 }
 
 .aviso-error {
-  background: #fee2e2;
+  background: var(--color-danger-background);
   color: var(--color-danger);
 }
 
@@ -332,7 +332,7 @@ onMounted(cargar);
   padding: .35rem .75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--color-surface);
   cursor: pointer;
 }
 

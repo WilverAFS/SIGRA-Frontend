@@ -312,7 +312,7 @@ onMounted(() => {
 .page-header h1 {
   margin: 0;
   font-size: 2rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .page-subtitle {
@@ -383,7 +383,7 @@ onMounted(() => {
 }
 
 .button-secondary {
-  background: white;
+  background: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-text);
 }
@@ -407,7 +407,7 @@ onMounted(() => {
   flex-direction: column;
   gap: 0.4rem;
   padding: 1rem;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -424,17 +424,17 @@ onMounted(() => {
   font-weight: 600;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: #e0e7ff;
-  color: var(--color-primary);
+  background: var(--color-info-background);
+  color: var(--color-primary-text);
 }
 
 .tag-warning {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-warning-background);
+  color: var(--color-warning-text);
 }
 
 .tag-muted {
-  background: #f3f4f6;
+  background: var(--color-surface-muted);
   color: var(--color-text-secondary);
 }
 
@@ -451,7 +451,7 @@ onMounted(() => {
 
 .card-title a:hover,
 .card-title a:focus-visible {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: underline;
 }
 

@@ -113,7 +113,7 @@ defineExpose({ reload: load });
 
 .history h2 {
   font-size: 1.25rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   margin: 0 0 0.75rem;
 }
 
@@ -134,7 +134,7 @@ defineExpose({ reload: load });
   padding: 0.9rem 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: white;
+  background: var(--color-surface);
 }
 
 .version-title {
@@ -147,7 +147,7 @@ defineExpose({ reload: load });
   font-size: 0.75rem;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  background: #dcfce7;
+  background: var(--color-success-background);
   color: var(--color-success);
 }
 
@@ -163,8 +163,8 @@ defineExpose({ reload: load });
   font: inherit;
   font-size: 0.9rem;
   border: 1px solid var(--color-primary);
-  background: white;
-  color: var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary-text);
   border-radius: var(--radius-md);
   padding: 0.45rem 0.8rem;
   font-weight: 600;

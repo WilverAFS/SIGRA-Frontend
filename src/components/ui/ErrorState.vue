@@ -13,9 +13,9 @@ defineProps<{
 <style scoped>
 .error-state {
   padding: 1rem;
-  border: 1px solid #dc2626;
+  border: 1px solid var(--color-danger);
   border-radius: 0.5rem;
-  color: #991b1b;
-  background: #fef2f2;
+  color: var(--color-danger-text);
+  background: var(--color-danger-background);
 }
 </style>

@@ -177,7 +177,7 @@ onMounted(cargar);
   padding: .35rem .75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--color-surface);
   cursor: pointer;
 }
 
@@ -189,7 +189,7 @@ onMounted(cargar);
   padding: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .detalle-titulo {
