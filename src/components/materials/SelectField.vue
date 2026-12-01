@@ -63,7 +63,7 @@ withDefaults(
   padding: 0.7rem;
   border: 1px solid var(--color-border);
   border-radius: 0.375rem;
-  background: white;
+  background: var(--color-surface);
   color: var(--color-text);
 }
 

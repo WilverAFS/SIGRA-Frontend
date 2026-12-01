@@ -57,7 +57,7 @@ withDefaults(
 
 .form-textarea:focus {
   outline: none;
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-text);
 }
 
 .form-textarea-error {

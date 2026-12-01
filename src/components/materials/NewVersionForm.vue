@@ -113,7 +113,7 @@ async function submit() {
 .new-version h2 {
   margin: 0;
   font-size: 1.25rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .hint {

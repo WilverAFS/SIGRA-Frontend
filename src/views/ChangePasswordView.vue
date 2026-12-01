@@ -118,13 +118,13 @@ async function submit() {
 
 <style scoped>
 .password-page { width: 100%; max-width: 680px; margin: 0 auto; padding: 2rem; }
-.password-card { padding: 2rem; border-radius: .75rem; background: white; box-shadow: 0 4px 12px rgb(0 0 0 / 8%); }
-h1 { margin-top: 0; color: #31456e; }
-.description { margin-bottom: 1.5rem; color: #64748b; }
+.password-card { padding: 2rem; border-radius: .75rem; background: var(--color-surface); box-shadow: var(--shadow-md); }
+h1 { margin-top: 0; color: var(--color-primary-text); }
+.description { margin-bottom: 1.5rem; color: var(--color-text-secondary); }
 form { display: flex; flex-direction: column; gap: 1rem; }
-button { padding: .85rem; border: 0; border-radius: .5rem; background: #31456e; color: white; font-weight: 600; cursor: pointer; }
+button { padding: .85rem; border: 0; border-radius: .5rem; background: var(--color-primary); color: white; font-weight: 600; cursor: pointer; }
 button:disabled { opacity: .7; cursor: not-allowed; }
-.server-error { margin: 0; color: #dc2626; }
-.success-message { margin: 0; color: #15803d; }
+.server-error { margin: 0; color: var(--color-danger); }
+.success-message { margin: 0; color: var(--color-success); }
 @media (max-width: 600px) { .password-page { padding: 1rem; } .password-card { padding: 1.25rem; } }
 </style>

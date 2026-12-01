@@ -23,8 +23,8 @@
 .loading-indicator {
   width: 1.25rem;
   height: 1.25rem;
-  border: 3px solid var(--color-border, #e5e7eb);
-  border-top-color: var(--color-primary, #2563eb);
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary, var(--color-focus));
   border-radius: 50%;
   animation: loading-spin 0.8s linear infinite;
 }

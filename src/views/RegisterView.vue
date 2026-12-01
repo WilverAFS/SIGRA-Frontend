@@ -254,50 +254,51 @@ async function submit() {
   justify-content: center;
   align-items: center;
   padding: 2rem 1rem;
-  background: #f8fafc;
+  background: var(--color-background);
 }
 .register-card {
   width: 100%;
   max-width: 720px;
   padding: 2rem;
-  background: white;
+  background: var(--color-surface);
   border-radius: .75rem;
-  box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-md);
 }
-header h1 { margin: 0 0 .4rem; color: #31456e; }
-header p { margin: 0 0 1.5rem; color: #64748b; }
+header h1 { margin: 0 0 .4rem; color: var(--color-primary-text); }
+header p { margin: 0 0 1.5rem; color: var(--color-text-secondary); }
 form { display: flex; flex-direction: column; gap: 1rem; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .form-group { display: flex; flex-direction: column; gap: .4rem; }
-.form-group label { font-weight: 600; }
+.form-group label { font-weight: 600; color: var(--color-text); }
 .form-group select {
   width: 100%;
   padding: .75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: .375rem;
-  background: white;
+  background: var(--color-input-background);
+  color: var(--color-text);
 }
 .password-rules {
   padding: .75rem 1rem;
   border-radius: .5rem;
-  background: #f8fafc;
-  color: #64748b;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
   font-size: .875rem;
 }
 .password-rules p { margin: 0 0 .4rem; font-weight: 600; }
 .password-rules ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; }
-.password-rules li.valid { color: #15803d; }
-.help-text { color: #64748b; }
-.field-error, .server-error { color: #dc2626; }
+.password-rules li.valid { color: var(--color-success); }
+.help-text { color: var(--color-text-secondary); }
+.field-error, .server-error { color: var(--color-danger); }
 .server-error { margin: 0; }
-.notice { padding: 1rem; border-radius: .5rem; background: #eff6ff; color: #1e3a8a; }
+.notice { padding: 1rem; border-radius: .5rem; background: var(--color-info-background); color: var(--color-info-text); }
 .notice h2 { margin-top: 0; }
-.notice a, .login-link a { color: #31456e; font-weight: 600; }
+.notice a, .login-link a { color: var(--color-primary-text); font-weight: 600; }
 .submit-button {
   padding: .85rem;
   border: 0;
   border-radius: .5rem;
-  background: #31456e;
+  background: var(--color-primary);
   color: white;
   font-weight: 600;
   cursor: pointer;

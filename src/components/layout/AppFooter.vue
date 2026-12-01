@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import logo from '@/assets/sigra-icono.webp';
 </script>
 
 <template>
   <footer class="footer">
     <div class="footer-content">
       <img
-        :src="logo"
+        src="/sigra-icono.png"
         alt="Logo de SIGRA"
         class="footer-logo"
       >
@@ -26,7 +25,8 @@ import logo from '@/assets/sigra-icono.webp';
 .footer {
   padding: 1rem;
   border-top: 1px solid var(--color-border);
-  background-color: white;
+  background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .footer-content {
