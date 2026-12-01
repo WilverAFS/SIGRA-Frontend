@@ -52,6 +52,11 @@ export const adminNavigation: NavigationItem[] = [
     route: '/admin/periodos',
     enabled: true,
   },
+    {
+    label: 'Asignaciones',
+    route: '/asignaciones',
+    enabled: true,
+  },
 
   //Gestion academica
   {
@@ -76,6 +81,11 @@ export const teacherNavigation: NavigationItem[] = [
   {
     label: 'Materias',
     route: '/materias',
+    enabled: true,
+  },
+    {
+    label: 'Mis asignaciones',
+    route: '/asignaciones',
     enabled: true,
   },
 

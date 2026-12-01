@@ -58,6 +58,16 @@ const routes: RouteRecordRaw[] = [
     component: RegisterView,
     meta: { requiresAuth: false, layout: AuthLayout },
   },
+    {
+    path: '/asignaciones',
+    name: 'Asignaciones',
+    component: () => import('@/views/AsignacionesView.vue'),
+    meta: {
+      requiresAuth: true,
+      layout: AppLayout,
+      roles: [UserRole.ADMIN, UserRole.DOCENTE],
+    },
+  },
   // Materiales y versiones (6.8): catálogo para todos; alta y edición para DOCENTE y ADMIN
   {
     path: '/materiales',
