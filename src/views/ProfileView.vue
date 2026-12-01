@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
+import { RouterLink } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 
 const authStore = useAuthStore();
@@ -55,6 +56,12 @@ onMounted(async () => {
           <dd>{{ authStore.user.isActive ? 'Activa' : 'Inactiva' }}</dd>
         </div>
       </dl>
+
+      <div class="profile-acciones">
+        <RouterLink to="/cambiar-password" class="boton-secundario">
+          Cambiar contraseña
+        </RouterLink>
+      </div>
     </article>
   </section>
 </template>
@@ -71,6 +78,18 @@ onMounted(async () => {
 .profile-data div { padding: 1rem; border-radius: .5rem; background: var(--color-surface-muted); }
 dt { color: var(--color-text-secondary); font-size: .875rem; }
 dd { margin: .35rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.profile-acciones { margin-top: 1.5rem; display: flex; }
+.boton-secundario {
+  padding: .6rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary-text);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton-secundario:hover { background: var(--color-surface-muted); }
 .status-message, .error-message { margin-top: 1.5rem; padding: 1rem; border-radius: .5rem; background: var(--color-surface-muted); }
 .error-message { color: var(--color-danger-text); }
 .error-message button { display: block; margin-top: .75rem; }

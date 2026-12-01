@@ -601,3 +601,125 @@ onMounted(() => {
     />
   </section>
 </template>
+
+<style scoped>
+.vista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.vista-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vista-titulo {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--color-primary-text);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.filtros-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.boton-nuevo {
+  padding: .6rem 1.1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boton-nuevo:hover {
+  background: var(--color-primary-hover);
+}
+
+.aviso {
+  margin: 0;
+  padding: .75rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.aviso-exito {
+  background: var(--color-success-background);
+  color: var(--color-success-text);
+}
+
+.aviso-error {
+  background: var(--color-danger-background);
+  color: var(--color-danger-text);
+}
+
+.boton-fila {
+  padding: .35rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.boton-fila-peligro {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.detalle-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.detalle-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+}
+
+.detalle-datos dt {
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+}
+
+.detalle-datos dd {
+  margin: .35rem 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .detalle-datos {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

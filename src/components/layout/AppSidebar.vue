@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted } from 'vue';
-import { useRouter, RouterLink } from 'vue-router';
+import { RouterLink } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 import { guestNavigation, navigationByRole } from '@/config/navigation';
 
 const props = withDefaults(
   defineProps<{
     open?: boolean;
+    colapsado?: boolean;
   }>(),
-  { open: false }
+  { open: false, colapsado: false }
 );
 
 const emit = defineEmits<{
   close: [];
 }>();
 
-const router = useRouter();
 const authStore = useAuthStore();
 
 const menuItems = computed(() => {
@@ -25,21 +25,11 @@ const menuItems = computed(() => {
 
   const items = navigationByRole[authStore.user.role] ?? [];
 
-  return [
-    ...items.filter((item) => item.enabled !== false),
-    { label: 'Mi perfil', route: '/perfil' },
-    { label: 'Cambiar contraseña', route: '/cambiar-password' },
-  ];
+  return items.filter((item) => item.enabled !== false);
 });
 
 function cerrar(): void {
   emit('close');
-}
-
-async function logout(): Promise<void> {
-  await authStore.logout();
-  cerrar();
-  await router.push('/login');
 }
 
 function alPulsarEscape(evento: KeyboardEvent): void {
@@ -68,20 +58,31 @@ onBeforeUnmount(() => {
   <aside
     id="sidebar"
     class="sidebar"
-    :class="{ 'sidebar-abierto': open }"
+    :class="{ 'sidebar-abierto': open, 'sidebar-colapsado': colapsado }"
     aria-label="Navegación principal"
   >
-    <RouterLink to="/" class="brand" @click="cerrar">
-      <img src="/sigra-icono.png" alt="Logo de SIGRA" class="brand-logo">
+    <div class="sidebar-cerrar">
+      <span>Menú</span>
 
-      <div class="brand-content">
-        <span class="brand-title">SIGRA</span>
-
-        <span class="brand-subtitle">
-          Sistema de Gestión de Recursos Académicos
-        </span>
-      </div>
-    </RouterLink>
+      <button
+        type="button"
+        class="boton-cerrar"
+        aria-label="Cerrar menú"
+        @click="cerrar"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12" />
+          <path d="M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
 
     <nav class="sidebar-nav" aria-label="Secciones">
       <RouterLink
@@ -94,15 +95,6 @@ onBeforeUnmount(() => {
         {{ item.label }}
       </RouterLink>
     </nav>
-
-    <button
-      v-if="authStore.isAuthenticated"
-      type="button"
-      class="logout-button"
-      @click="logout"
-    >
-      Cerrar sesión
-    </button>
   </aside>
 </template>
 
@@ -111,49 +103,21 @@ onBeforeUnmount(() => {
   display: none;
 }
 
+.sidebar-cerrar {
+  display: none;
+}
+
 .sidebar {
   display: flex;
   flex-direction: column;
   width: 248px;
   flex-shrink: 0;
-  min-height: 100vh;
-  background-color: var(--color-primary-text);
-  color: white;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1.25rem 1rem;
-  border-bottom: 1px solid rgb(255 255 255 / 15%);
-  text-decoration: none;
-  color: inherit;
-}
-
-.brand-logo {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.brand-content {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.brand-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.brand-subtitle {
-  font-size: 0.72rem;
-  line-height: 1.3;
-  opacity: 0.85;
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition: width 0.25s ease;
 }
 
 .sidebar-nav {
@@ -168,40 +132,38 @@ onBeforeUnmount(() => {
   display: block;
   padding: 0.65rem 0.75rem;
   border-radius: var(--radius-md);
-  color: white;
+  color: var(--color-text);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
-  background-color: rgb(255 255 255 / 8%);
+  background-color: var(--color-surface-muted);
 }
 
-.nav-link:focus-visible,
-.logout-button:focus-visible,
-.brand:focus-visible {
-  outline: 3px solid white;
+.nav-link:focus-visible {
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 .nav-link.router-link-active {
   font-weight: 700;
-  background-color: rgb(255 255 255 / 14%);
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary-text);
 }
 
-.logout-button {
-  margin: 1rem 0.75rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 40%);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-}
+@media (min-width: 1024px) {
+  .sidebar-colapsado {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-right: none;
+  }
 
-.logout-button:hover {
-  background-color: rgb(255 255 255 / 8%);
+  .sidebar-colapsado .sidebar-nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -211,6 +173,42 @@ onBeforeUnmount(() => {
     inset: 0;
     z-index: 40;
     background-color: rgb(0 0 0 / 50%);
+  }
+
+  .sidebar-cerrar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.75rem 0.25rem 1rem;
+    font-weight: 700;
+  }
+
+  .boton-cerrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .boton-cerrar:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  .boton-cerrar:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .boton-cerrar svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .sidebar {
