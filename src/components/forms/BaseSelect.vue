@@ -88,6 +88,7 @@ withDefaults(
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .form-select:focus {
