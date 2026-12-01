@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import BaseInput from '@/components/forms/BaseInput.vue';
+import BaseSelect from '@/components/forms/BaseSelect.vue';
+import { carrerasService } from '@/services/carreras.service';
+import { institutosService } from '@/services/institutos.service';
 import { useAuthStore } from '@/stores/auth';
 import { UserRole } from '@/types/roles';
+import type { Carrera } from '@/types/carreras';
+import type { Instituto } from '@/types/institutos';
+import type { SelectOption } from '@/types/ui';
 import {
   requerido,
   correoValido,
   passwordSegura,
   soloLetras,
-  soloNumeros,
 } from '@/utils/validaciones';
 
 const router = useRouter();
@@ -22,12 +27,93 @@ const form = reactive({
   email: '',
   password: '',
   role: 'ESTUDIANTE' as 'DOCENTE' | 'ESTUDIANTE',
-  instituteId: '',
-  careerId: '',
+  instituteId: '' as number | '',
+  careerId: '' as number | '',
 });
 
 const errors = reactive<Record<string, string>>({});
 const pendingApproval = ref(false);
+
+// Catálogos públicos (el backend los sirve sin sesión): el desplegable de
+// carreras depende del instituto elegido.
+const institutos = ref<Instituto[]>([]);
+const carreras = ref<Carrera[]>([]);
+const cargandoInstitutos = ref(false);
+const cargandoCarreras = ref(false);
+const errorCatalogos = ref('');
+
+const opcionesInstitutos = computed<SelectOption[]>(() =>
+  institutos.value.map((instituto) => ({
+    value: instituto.id,
+    label: instituto.name,
+  })),
+);
+
+const opcionesCarreras = computed<SelectOption[]>(() =>
+  carreras.value.map((carrera) => ({
+    value: carrera.id,
+    label: carrera.name,
+  })),
+);
+
+const placeholderCarrera = computed(() =>
+  form.instituteId === ''
+    ? 'Primero selecciona un instituto'
+    : 'Selecciona tu carrera',
+);
+
+async function cargarInstitutos() {
+  cargandoInstitutos.value = true;
+  errorCatalogos.value = '';
+  try {
+    const { data } = await institutosService.listar({
+      page: 1,
+      limit: 100,
+      isActive: true,
+    });
+    institutos.value = data.data;
+  } catch {
+    errorCatalogos.value =
+      'No se pudieron cargar los institutos. Recarga la página e inténtalo de nuevo.';
+  } finally {
+    cargandoInstitutos.value = false;
+  }
+}
+
+async function cargarCarreras(instituteId: number) {
+  cargandoCarreras.value = true;
+  errorCatalogos.value = '';
+  try {
+    const { data } = await carrerasService.listar({
+      page: 1,
+      limit: 100,
+      instituteId,
+      isActive: true,
+    });
+    carreras.value = data.data;
+  } catch {
+    carreras.value = [];
+    errorCatalogos.value =
+      'No se pudieron cargar las carreras de este instituto. Inténtalo de nuevo.';
+  } finally {
+    cargandoCarreras.value = false;
+  }
+}
+
+watch(
+  () => form.instituteId,
+  (instituteId) => {
+    form.careerId = '';
+    carreras.value = [];
+    if (instituteId !== '') {
+      void cargarCarreras(instituteId);
+    }
+  },
+);
+
+onMounted(() => {
+  void cargarInstitutos();
+});
 
 const passwordRules = computed(() => [
   { label: 'Al menos 8 caracteres', valid: form.password.length >= 8 },
@@ -58,13 +144,19 @@ function validarFormulario(): boolean {
     ?? passwordSegura(form.password)
     ?? '';
   errors.instituteId = requerido(String(form.instituteId))
-    ?? soloNumeros(String(form.instituteId))
+    ?? (form.instituteId !== '' && !opcionesInstitutos.value.some(
+      (opcion) => opcion.value === form.instituteId,
+    )
+      ? 'Selecciona un instituto de la lista.'
+      : null)
     ?? '';
   errors.careerId = requerido(String(form.careerId))
-    ?? soloNumeros(String(form.careerId))
-    ?? (Number.isInteger(Number(form.careerId)) && Number(form.careerId) > 0
-      ? ''
-      : 'El ID de carrera debe ser un entero positivo.');
+    ?? (form.careerId !== '' && !opcionesCarreras.value.some(
+      (opcion) => opcion.value === form.careerId,
+    )
+      ? 'Selecciona una carrera de la lista.'
+      : null)
+    ?? '';
 
   return !Object.values(errors).some(Boolean);
 }
@@ -210,25 +302,31 @@ async function submit() {
         </div>
 
         <div class="form-grid">
-          <BaseInput
+          <BaseSelect
             id="instituteId"
             v-model="form.instituteId"
-            label="ID del instituto"
-            type="number"
-            placeholder="Identificador numérico"
+            label="Instituto"
+            placeholder="Selecciona tu instituto"
+            :options="opcionesInstitutos"
             required
+            :disabled="cargandoInstitutos"
             :error="errors.instituteId"
           />
-          <BaseInput
+          <BaseSelect
             id="careerId"
             v-model="form.careerId"
-            label="ID de carrera"
-            type="number"
-            placeholder="Ingresa el ID de tu carrera"
+            label="Carrera"
+            :placeholder="placeholderCarrera"
+            :options="opcionesCarreras"
             required
+            :disabled="form.instituteId === '' || cargandoCarreras"
             :error="errors.careerId"
           />
         </div>
+
+        <p v-if="errorCatalogos" class="server-error" role="alert">
+          {{ errorCatalogos }}
+        </p>
 
         <p v-if="authStore.error" class="server-error" role="alert">
           {{ authStore.error }}
@@ -275,7 +373,8 @@ form { display: flex; flex-direction: column; gap: 1rem; }
   padding: .75rem;
   border: 1px solid #d1d5db;
   border-radius: .375rem;
-  background: white;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 .password-rules {
   padding: .75rem 1rem;

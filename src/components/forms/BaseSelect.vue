@@ -87,7 +87,8 @@ withDefaults(
   padding: .75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 .form-select:focus {

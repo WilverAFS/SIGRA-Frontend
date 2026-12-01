@@ -9,7 +9,7 @@ import type {
 } from '@/types/institutos';
 
 export const institutosService = {
-  listar(params?: { page?: number; limit?: number }) {
+  listar(params?: { page?: number; limit?: number; isActive?: boolean }) {
     return api.get<RespuestaLista<Instituto>>('/institutes', { params });
   },
 

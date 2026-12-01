@@ -24,4 +24,5 @@ export type FiltrosCarreras = {
   limit?: number;
   search?: string;
   instituteId?: number;
+  isActive?: boolean;
 };
