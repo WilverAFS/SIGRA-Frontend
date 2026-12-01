@@ -32,7 +32,16 @@ const routes: RouteRecordRaw[] = [
     component: LoginView,
     meta: { requiresAuth: false, layout: AuthLayout },
   },
-  
+    {
+    path: '/materias',
+    name: 'Materias',
+    component: () => import('@/views/MateriasView.vue'),
+    meta: {
+      requiresAuth: true,
+      layout: AppLayout,
+      roles: allRoles,
+    },
+  },
     {
     path: '/admin/carreras',
     name: 'AdminCarreras',
@@ -48,6 +57,16 @@ const routes: RouteRecordRaw[] = [
     name: 'Register',
     component: RegisterView,
     meta: { requiresAuth: false, layout: AuthLayout },
+  },
+    {
+    path: '/asignaciones',
+    name: 'Asignaciones',
+    component: () => import('@/views/AsignacionesView.vue'),
+    meta: {
+      requiresAuth: true,
+      layout: AppLayout,
+      roles: [UserRole.ADMIN, UserRole.DOCENTE],
+    },
   },
   // Materiales y versiones (6.8): catálogo para todos; alta y edición para DOCENTE y ADMIN
   {
@@ -138,6 +157,16 @@ const routes: RouteRecordRaw[] = [
     path: '/admin/institutos',
     name: 'AdminInstitutos',
     component: () => import('@/views/admin/InstitutosView.vue'),
+    meta: {
+      requiresAuth: true,
+      layout: AppLayout,
+      roles: [UserRole.ADMIN],
+    },
+  },
+    {
+    path: '/admin/periodos',
+    name: 'AdminPeriodos',
+    component: () => import('@/views/admin/PeriodosView.vue'),
     meta: {
       requiresAuth: true,
       layout: AppLayout,
