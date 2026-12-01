@@ -253,7 +253,7 @@ onMounted(loadDashboard);
   padding: 2rem;
   box-sizing: border-box;
   text-align: left;
-  color: var(--color-text, #111827);
+  color: var(--color-text);
 }
 
 .dashboard-header {
@@ -266,7 +266,7 @@ onMounted(loadDashboard);
 
 .eyebrow {
   margin-bottom: 0.4rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -283,7 +283,7 @@ onMounted(loadDashboard);
 .metric-description,
 .material-description,
 .material-meta {
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -292,7 +292,7 @@ onMounted(loadDashboard);
   border: 0;
   border-radius: var(--radius-md, 0.5rem);
   padding: 0.75rem 1rem;
-  background: var(--color-primary, #31456e);
+  background: var(--color-primary);
   color: white;
   font: inherit;
   font-size: 0.9rem;
@@ -307,7 +307,7 @@ onMounted(loadDashboard);
 
 .refresh-button:focus-visible,
 .retry-button:focus-visible {
-  outline: 3px solid var(--color-primary-hover, #243758);
+  outline: 3px solid var(--color-primary-hover);
   outline-offset: 3px;
 }
 
@@ -315,9 +315,9 @@ onMounted(loadDashboard);
 .metric-card,
 .material-card,
 .feedback-card {
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg, 0.75rem);
-  background: var(--color-surface, #fff);
+  background: var(--color-surface);
   padding: 1.5rem;
 }
 
@@ -327,7 +327,7 @@ onMounted(loadDashboard);
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 2rem;
-  background: var(--color-background, #f8fafc);
+  background: var(--color-background, var(--color-surface-muted));
 }
 
 .welcome-card h2 {
@@ -336,7 +336,7 @@ onMounted(loadDashboard);
 }
 
 .welcome-card p:last-child {
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -346,8 +346,8 @@ onMounted(loadDashboard);
   flex-shrink: 0;
   padding: 0.35rem 0.7rem;
   border-radius: 2rem;
-  background: #e8edf5;
-  color: #31456e;
+  background: var(--color-surface-muted);
+  color: var(--color-primary-text);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -380,14 +380,14 @@ onMounted(loadDashboard);
 }
 
 .metric-label {
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .metric-value {
   margin: 0.6rem 0;
-  color: var(--color-text, #111827);
+  color: var(--color-text);
   font-size: 2rem;
   font-weight: 750;
   line-height: 1.2;
@@ -420,7 +420,7 @@ onMounted(loadDashboard);
 }
 
 .material-subject {
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.85rem;
 }
 
@@ -438,9 +438,9 @@ onMounted(loadDashboard);
 
 .empty-materials {
   padding: 2rem 1rem;
-  border: 1px dashed var(--color-border, #d1d5db);
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-lg, 0.75rem);
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
@@ -457,31 +457,31 @@ onMounted(loadDashboard);
 
 .feedback-card p {
   margin-bottom: 1rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
 }
 
 .error-card {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: var(--color-danger-background);
+  background: var(--color-danger-background);
 }
 
 .retry-button {
-  background: #991b1b;
+  background: var(--color-danger);
 }
 
 .loading-indicator {
   width: 1.5rem;
   height: 1.5rem;
   flex: 0 0 1.5rem;
-  border: 3px solid #dbeafe;
-  border-top-color: var(--color-primary, #31456e);
+  border: 3px solid var(--color-info-background);
+  border-top-color: var(--color-primary-text);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
 .inline-error {
   margin-top: 1rem;
-  color: #991b1b;
+  color: var(--color-danger-text);
   font-size: 0.9rem;
 }
 

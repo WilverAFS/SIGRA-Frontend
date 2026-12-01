@@ -57,6 +57,7 @@ async function submit() {
 <template>
   <section class="login-container">
     <div class="login-card">
+      <img src="/sigra-icono.png" alt="Logo de SIGRA" class="login-logo">
       <h1>SIGRA</h1>
       <p>Acceso institucional</p>
 
@@ -104,31 +105,38 @@ async function submit() {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f8fafc;
+  background: var(--color-background);
   padding: 2rem 1rem;
 }
 .login-card {
   width: 100%;
   max-width: 420px;
-  background: white;
+  background: var(--color-surface);
   padding: 2rem;
   border-radius: .75rem;
-  box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-md);
 }
-.login-card h1 { margin: 0 0 .5rem; color: #31456e; }
-.login-card > p { margin: 0 0 1.5rem; color: #64748b; }
+.login-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 1rem;
+}
+.login-card h1 { margin: 0 0 .5rem; color: var(--color-primary-text); text-align: center; }
+.login-card > p { margin: 0 0 1.5rem; color: var(--color-text-secondary); text-align: center; }
 form { display: flex; flex-direction: column; gap: 1rem; }
 .login-button {
   padding: .85rem;
   border: none;
   border-radius: .5rem;
   cursor: pointer;
-  background: #31456e;
+  background: var(--color-primary);
   color: white;
   font-weight: 600;
 }
 .login-button:disabled { opacity: .7; cursor: not-allowed; }
-.server-error { color: #dc2626; margin: 0; }
+.server-error { color: var(--color-danger); margin: 0; }
 .register-link { margin: 1.5rem 0 0 !important; text-align: center; }
-.register-link a { color: #31456e; font-weight: 600; }
+.register-link a { color: var(--color-primary-text); font-weight: 600; }
 </style>

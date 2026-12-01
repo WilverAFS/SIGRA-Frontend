@@ -250,7 +250,7 @@ onMounted(load);
 }
 
 .back-link {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: none;
   font-weight: 600;
 }
@@ -286,17 +286,17 @@ onMounted(load);
   font-weight: 600;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: #e0e7ff;
-  color: var(--color-primary);
+  background: var(--color-info-background);
+  color: var(--color-primary-text);
 }
 
 .tag-warning {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-warning-background);
+  color: var(--color-warning-text);
 }
 
 .tag-muted {
-  background: #f3f4f6;
+  background: var(--color-surface-muted);
   color: var(--color-text-secondary);
 }
 
@@ -331,13 +331,13 @@ onMounted(load);
 }
 
 .button-secondary {
-  background: white;
+  background: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-text);
 }
 
 .button-danger {
-  background: white;
+  background: var(--color-surface);
   border-color: var(--color-danger);
   color: var(--color-danger);
 }
@@ -347,7 +347,7 @@ onMounted(load);
   margin-bottom: 1rem;
   border: 1px solid var(--color-danger);
   border-radius: var(--radius-md);
-  background: #fef2f2;
+  background: var(--color-danger-background);
 }
 
 .confirm-box p {
@@ -367,7 +367,7 @@ onMounted(load);
 
 .panel {
   padding: 1.25rem;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
@@ -375,7 +375,7 @@ onMounted(load);
 .panel h2 {
   margin: 0 0 0.75rem;
   font-size: 1.1rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .panel h3 {

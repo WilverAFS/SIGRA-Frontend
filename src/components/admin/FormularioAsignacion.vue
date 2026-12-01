@@ -173,7 +173,7 @@ function enviar() {
   padding: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .formulario-titulo {
@@ -185,7 +185,7 @@ function enviar() {
   margin: 0;
   padding: .75rem;
   border-radius: var(--radius-sm);
-  background: #fee2e2;
+  background: var(--color-danger-background);
   color: var(--color-danger);
 }
 
@@ -224,6 +224,6 @@ function enviar() {
 
 .boton-secundario {
   border-color: var(--color-border);
-  background: #fff;
+  background: var(--color-surface);
 }
 </style>

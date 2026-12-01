@@ -29,7 +29,7 @@
 h1 {
   font-size: 5rem;
   margin: 0;
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 h2 {
@@ -38,6 +38,6 @@ h2 {
 
 p {
   max-width: 500px;
-  color: #64748b;
+  color: var(--color-text-secondary);
 }
 </style>

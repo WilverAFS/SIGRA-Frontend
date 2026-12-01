@@ -215,7 +215,7 @@ onMounted(checkHealth);
   padding: 2rem;
   box-sizing: border-box;
   text-align: left;
-  color: var(--color-text, #111827);
+  color: var(--color-text);
 }
 
 .health-header {
@@ -228,7 +228,7 @@ onMounted(checkHealth);
 
 .eyebrow {
   margin-bottom: 0.4rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -245,7 +245,7 @@ onMounted(checkHealth);
 .dependency-top p,
 .overall-card > div > p:last-child,
 .feedback-card p {
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -254,7 +254,7 @@ onMounted(checkHealth);
   border: 0;
   border-radius: var(--radius-md, 0.5rem);
   padding: 0.75rem 1rem;
-  background: var(--color-primary, #31456e);
+  background: var(--color-primary);
   color: white;
   font: inherit;
   font-size: 0.9rem;
@@ -269,16 +269,16 @@ onMounted(checkHealth);
 
 .refresh-button:focus-visible,
 .retry-button:focus-visible {
-  outline: 3px solid var(--color-primary-hover, #243758);
+  outline: 3px solid var(--color-primary-hover);
   outline-offset: 3px;
 }
 
 .feedback-card,
 .overall-card,
 .dependency-card {
-  border: 1px solid var(--color-border, #d1d5db);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg, 0.75rem);
-  background: var(--color-surface, #fff);
+  background: var(--color-surface);
   padding: 1.5rem;
 }
 
@@ -300,8 +300,8 @@ onMounted(checkHealth);
 }
 
 .error-card {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: var(--color-danger-background);
+  background: var(--color-danger-background);
 }
 
 .feedback-icon {
@@ -311,21 +311,21 @@ onMounted(checkHealth);
   height: 2rem;
   place-items: center;
   border-radius: 50%;
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--color-danger-background);
+  color: var(--color-danger-text);
   font-weight: 800;
 }
 
 .retry-button {
-  background: #991b1b;
+  background: var(--color-danger);
 }
 
 .loading-indicator {
   width: 1.5rem;
   height: 1.5rem;
   flex: 0 0 1.5rem;
-  border: 3px solid #dbeafe;
-  border-top-color: var(--color-primary, #31456e);
+  border: 3px solid var(--color-info-background);
+  border-top-color: var(--color-primary-text);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -339,11 +339,11 @@ onMounted(checkHealth);
 }
 
 .overall-card.is-ok {
-  border-left: 5px solid var(--color-success, #16a34a);
+  border-left: 5px solid var(--color-success);
 }
 
 .overall-card.is-degraded {
-  border-left: 5px solid var(--color-warning, #f59e0b);
+  border-left: 5px solid var(--color-warning);
 }
 
 .overall-card h2 {
@@ -358,15 +358,15 @@ onMounted(checkHealth);
   flex-shrink: 0;
   padding: 0.4rem 0.75rem;
   border-radius: 2rem;
-  background: #dcfce7;
-  color: #166534;
+  background: var(--color-success-background);
+  color: var(--color-success-text);
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .is-degraded .overall-badge {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-warning-background);
+  color: var(--color-warning-text);
 }
 
 .section-heading {
@@ -412,11 +412,11 @@ onMounted(checkHealth);
 }
 
 .dependency-indicator.is-up {
-  background: var(--color-success, #16a34a);
+  background: var(--color-success);
 }
 
 .dependency-indicator.is-down {
-  background: var(--color-danger, #dc2626);
+  background: var(--color-danger);
 }
 
 .dependency-status {
@@ -426,16 +426,16 @@ onMounted(checkHealth);
 }
 
 .text-up {
-  color: var(--color-success, #16a34a);
+  color: var(--color-success);
 }
 
 .text-down {
-  color: var(--color-danger, #dc2626);
+  color: var(--color-danger);
 }
 
 .health-footer {
   margin-top: 1.5rem;
-  color: var(--color-text-secondary, #6b7280);
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
 }
 

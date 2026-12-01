@@ -344,7 +344,7 @@ onMounted(() => {
 }
 
 .back-link {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: none;
   font-weight: 600;
 }
@@ -352,7 +352,7 @@ onMounted(() => {
 .form-page h1 {
   margin: 0.75rem 0 0;
   font-size: 1.75rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .page-subtitle {
@@ -365,7 +365,7 @@ onMounted(() => {
   flex-direction: column;
   gap: 1rem;
   padding: 1.5rem;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -388,7 +388,7 @@ onMounted(() => {
   margin: 0;
   padding: 0.75rem;
   border-radius: var(--radius-md);
-  background: #fef2f2;
+  background: var(--color-danger-background);
   color: var(--color-danger);
 }
 
@@ -421,7 +421,7 @@ onMounted(() => {
 }
 
 .button-secondary {
-  background: white;
+  background: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-text);
 }
