@@ -1,7 +1,8 @@
+
 <script setup lang="ts">
 /**
  * Selector simple con etiqueta y error junto al campo (mismo patrón que
- * BaseInput). Valor vacío = "sin selección".
+ * BaseInput).
  */
 const model = defineModel<string>({ default: '' });
 
@@ -10,12 +11,11 @@ withDefaults(
     id: string;
     label: string;
     options: { value: string; label: string }[];
-    placeholder?: string;
     required?: boolean;
     error?: string | null;
     disabled?: boolean;
   }>(),
-  { placeholder: 'Selecciona una opción', required: false, error: null, disabled: false },
+  { required: false, error: null, disabled: false },
 );
 </script>
 
@@ -25,6 +25,7 @@ withDefaults(
       {{ label }}
       <span v-if="required" aria-hidden="true">*</span>
     </label>
+
     <select
       :id="id"
       v-model="model"
@@ -35,13 +36,15 @@ withDefaults(
       :aria-invalid="Boolean(error)"
       :aria-describedby="error ? `${id}-error` : undefined"
     >
-      <option value="">
-        {{ placeholder }}
-      </option>
-      <option v-for="option in options" :key="option.value" :value="option.value">
+      <option
+        v-for="option in options"
+        :key="option.value"
+        :value="option.value"
+      >
         {{ option.label }}
       </option>
     </select>
+
     <p v-if="error" :id="`${id}-error`" class="form-error" role="alert">
       {{ error }}
     </p>

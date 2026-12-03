@@ -277,12 +277,11 @@ onMounted(() => {
         />
         <SelectField
           id="visibility"
-          v-model="form.visibility"
-          label="Visibilidad"
-          placeholder="Estudiantes y docentes"
+           v-model="form.visibility"
+           label="Visibilidad"
           :options="visibilityOptions"
           :error="errors.visibility"
-        />
+         />
       </div>
 
       <TextAreaField
