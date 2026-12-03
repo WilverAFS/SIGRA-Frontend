@@ -213,7 +213,6 @@ onMounted(() => {
         id="filter-sort"
         v-model="filters.sort"
         label="Ordenar por"
-        placeholder="Más recientes"
         :options="sortOptions"
       />
       <div class="filter-actions">

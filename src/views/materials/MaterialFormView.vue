@@ -279,7 +279,6 @@ onMounted(() => {
           id="visibility"
           v-model="form.visibility"
           label="Visibilidad"
-          placeholder="Estudiantes y docentes"
           :options="visibilityOptions"
           :error="errors.visibility"
         />
