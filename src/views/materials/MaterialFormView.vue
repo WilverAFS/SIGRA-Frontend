@@ -277,11 +277,11 @@ onMounted(() => {
         />
         <SelectField
           id="visibility"
-           v-model="form.visibility"
-           label="Visibilidad"
+          v-model="form.visibility"
+          label="Visibilidad"
           :options="visibilityOptions"
           :error="errors.visibility"
-         />
+        />
       </div>
 
       <TextAreaField
